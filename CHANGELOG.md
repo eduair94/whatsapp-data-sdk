@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Removed `downloadEntireDatabase()`: the API no longer offers the full database download, on any tier. `GET /backup/info` answers `410` with `code: "FULL_DOWNLOAD_DISABLED"`, so older SDK versions get an error. `getLeakedNumbersInfo()` is unchanged.
+
 ## 1.5.0
 
 - `rapidapi` transport: the live host (the "Whatsapp Number Validator" listing) returns full records since 2026-11-26: profile data, photos, business data, carrier, Telegram, Google, breaches, the `linkedin` flag, bulk checks and searches. Only `searchFacebookLeak`, `searchLinkedIn`, `getLeakedNumbersInfo` and `downloadEntireDatabase` are refused there, and the `geminiFaceAnalysis`, `reverseImageSearch` and `fullAiReport` options are ignored. This replaces the "validation data only" note from 1.4.0.

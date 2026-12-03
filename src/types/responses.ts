@@ -484,7 +484,7 @@ export interface LinkedInSearchResponse {
 /* ── Database / leak downloads (Drive links) ──────────────────────────── */
 
 /**
- * Response for the bulk-download endpoints (`/leaks/info`, `/backup/info`).
+ * Response for the leaked-numbers dataset endpoint (`/leaks/info`).
  * Returns a Google Drive folder link to the full dataset rather than the data
  * inline. **Restricted to MEGA-tier keys** by the API — lower tiers get 403.
  */

@@ -59,8 +59,8 @@ You can override any URL/host via `baseUrl`, `cacheBaseUrl`, `rapidApiHost`, `ra
 > Since 2026-11-26 the validator listing returns the same records as a direct
 > API key: display name, about, photos, business data, carrier, Telegram,
 > Google, breaches and the `linkedin` flag, with bulk checks and searches.
-> Still refused there: `searchFacebookLeak`, `searchLinkedIn`,
-> `getLeakedNumbersInfo` and `downloadEntireDatabase`. The
+> Still refused there: `searchFacebookLeak`, `searchLinkedIn` and
+> `getLeakedNumbersInfo`. The
 > `geminiFaceAnalysis`, `reverseImageSearch` and `fullAiReport` options are
 > ignored. Use the default `proxy` transport with a direct API key for those.
 
@@ -117,15 +117,12 @@ await client.getPhoneBreachesExternal(number, apiKey)     // Get Phone Breaches 
 await client.search({ countryCode: 'UY', isBusiness: true, limit: 20 })   // Search
 await client.searchGoogleMaps({ latitude: -34.9, longitude: -56.16, radius: 2000 }) // Search in Google Maps
 
-// Bulk downloads return a Google Drive link to the full dataset (MEGA tier only)
+// Returns a Google Drive link to the leaked-numbers dataset (MEGA tier only)
 const leaks = await client.getLeakedNumbersInfo()   // Leaked Numbers (500M database)
 console.log(leaks.driveFolder.url)
-
-const backup = await client.downloadEntireDatabase() // Download the Entire DB
-console.log(backup.driveFolder.url)
 ```
 
-> **Note:** `getLeakedNumbersInfo()` and `downloadEntireDatabase()` are restricted to **MEGA-tier keys** (500k+ request plans). Lower tiers get a `403` / `AuthError`.
+> **Note:** `getLeakedNumbersInfo()` is restricted to **MEGA-tier keys** (500k+ request plans). Lower tiers get a `403` / `AuthError`.
 
 #### WhatsApp username
 

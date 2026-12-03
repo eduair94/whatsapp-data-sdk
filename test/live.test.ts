@@ -37,11 +37,6 @@ describe.skipIf(!enabled)('live smoke (proxy)', () => {
     expect(res._source).toBe('cache')
   })
 
-  it('downloadEntireDatabase returns a drive link (MEGA key)', { timeout: 30000 }, async () => {
-    const res = await client.downloadEntireDatabase()
-    expect(res.driveFolder.url).toContain('drive.google.com')
-  })
-
   it('getLeakedNumbersInfo returns a drive link (MEGA key)', { timeout: 30000 }, async () => {
     const res = await client.getLeakedNumbersInfo()
     expect(res.driveFolder.url).toContain('drive.google.com')

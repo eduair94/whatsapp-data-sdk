@@ -19,10 +19,8 @@ async function main() {
     console.log(`${number}: exists=${res.exists} (source=${res._source})`)
   }
 
-  // Bulk downloads (MEGA tier only) — return a Google Drive link to the full data.
+  // Leaked-numbers dataset (MEGA tier only) — returns a Google Drive link.
   try {
-    const backup = await client.downloadEntireDatabase()
-    console.log('DB backup drive folder:', backup.driveFolder.url)
     const leaks = await client.getLeakedNumbersInfo()
     console.log('Leaks drive folder:', leaks.driveFolder.url)
   } catch (err) {

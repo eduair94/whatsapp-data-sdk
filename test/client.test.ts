@@ -223,24 +223,9 @@ describe('bulk downloads (Drive links)', () => {
     expect(res.driveFolder.url).toContain('drive.google.com')
   })
 
-  it('downloadEntireDatabase hits /backup/info', async () => {
-    const { client, calls } = make([
-      {
-        json: {
-          success: true,
-          name: 'Database Backups',
-          driveFolder: { url: 'https://drive.google.com/drive/folders/def', name: 'x', type: 'y' },
-        },
-      },
-    ])
-    const res = await client.downloadEntireDatabase()
-    expect(calls[0]!.url).toContain('/backup/info')
-    expect(res.driveFolder.url).toContain('drive.google.com')
-  })
-
   it('surfaces a 403 for non-MEGA keys as AuthError', async () => {
     const { client } = make([{ status: 403, json: { message: 'forbidden' } }])
-    await expect(client.downloadEntireDatabase()).rejects.toBeInstanceOf(AuthError)
+    await expect(client.getLeakedNumbersInfo()).rejects.toBeInstanceOf(AuthError)
   })
 })
 

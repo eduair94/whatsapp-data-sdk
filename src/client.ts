@@ -382,25 +382,6 @@ export class WhatsAppDataClient {
     return data
   }
 
-  /**
-   * **Download the Entire DB** — get access to the full database backup.
-   * Returns a JSON payload with a Google Drive folder link to the backup
-   * archive. `GET /backup/info`
-   *
-   * **MEGA tier only** — requires a key on the 500k+ request plan; lower tiers
-   * receive a 403 ({@link AuthError}).
-   */
-  async downloadEntireDatabase(
-    options: RequestConfig = {}
-  ): Promise<DriveFolderInfoResponse> {
-    const { data } = await this.http.request<DriveFolderInfoResponse>(
-      this.config.live,
-      '/backup/info',
-      { ...rc(options) }
-    )
-    return data
-  }
-
   /* ── Bulk ───────────────────────────────────────────────────────────── */
 
   /**
